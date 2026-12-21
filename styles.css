@@ -112,6 +112,7 @@ table.mini caption { caption-side: top; text-align: left; padding: 2px 8px 4px; 
 .panel.local { left: 14px; top: 50%; transform: translateY(-50%); width: clamp(240px, 24vw, 360px); }
 .panel.overview { right: 14px; top: 64px; width: clamp(220px, 21vw, 320px); }
 .panel.overview h2 { background: var(--blue); }
+.panel.local h2 { background: var(--brown); }
 .itrf-only, .rso-only { color: var(--navy); }
 .rso-only { display: none; }
 .mode-rso .itrf-only { display: none; }
