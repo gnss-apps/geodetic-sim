@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Plate Tectonics · Geodetic Simulation</title>
+  <meta name="description" content="Touch model of Singapore on the Sunda plate in a virtual acrylic tank: ITRF vs RSO, epoch 1995.84 to 2025.1521.">
+  <meta name="theme-color" content="#0f2a4a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css?v=202612210247">
+</head>
+<body>
+  <div class="app">
+    <!-- 3D stage: acrylic tank, globe, Singapore plate -->
+    <main id="stage" aria-label="3D model of Singapore inside an acrylic display tank. Drag to orbit, pinch to zoom, double-tap to reset.">
+      <canvas id="scene"></canvas>
+      <div id="labels" aria-hidden="true"></div>
+
+      <div class="toolbar" role="toolbar" aria-label="View">
+        <button id="btn-reset" class="chip" title="Reset view">⟲ <span>Reset view</span></button>
+        <button id="btn-panels" class="chip" aria-pressed="false" title="Show or hide info panels">▤ <span>Panels</span></button>
+        <button id="btn-full" class="chip" title="Full screen">⛶ <span>Full screen</span></button>
+        <button id="btn-install" class="chip accent" hidden>⤓ <span>Install app</span></button>
+      </div>
+
+      <section class="panel local info">
+        <h2>Monument-based Local Coordinate <small>(anchored at Pillar 7)</small></h2>
+        <ul>
+          <li>Pillar 7 (P7) is the local anchor</li>
+          <li>Local grid pinned to the island at P7: Easting →, Northing ↑</li>
+          <li>SVY21 grid coordinates stay fixed while Singapore moves on the Sunda plate</li>
+        </ul>
+        <table class="mini">
+          <caption>SVY21 (static) · metres</caption>
+          <thead><tr><th>Stn</th><th>Northing</th><th>Easting</th><th>Ell. ht</th></tr></thead>
+          <tbody id="local-tbody"></tbody>
+        </table>
+      </section>
+
+      <button id="mode-toggle" class="panel mode info" aria-label="Switch ellipsoid between ITRF and RSO">
+        <span class="mode-letter" id="mode-letter">(A) ITRF2020 View</span>
+        <span class="mode-sub" id="mode-sub">(Geocentric)</span>
+        <hr>
+        <span id="mode-crank">Crank at upper position</span>
+        <hr>
+        <span id="mode-shape">Nearly spherical globe (ITRF2020)</span>
+        <span class="mode-hint">Tap to switch ellipsoid ↻</span>
+      </button>
+    </main>
+
+    <!-- Vertical slider replacing the physical hand crank -->
+    <aside id="crank" aria-label="Hand crank">
+      <div class="crank-head">
+        <div class="crank-title">Switches ellipsoid</div>
+      </div>
+      <button id="crank-up" class="crank-end itrf" title="Crank up to ITRF2020">
+        <span class="arrow">↺</span><b>(A) ITRF2020</b>
+      </button>
+      <div id="crank-slider" class="ts ts-vertical">
+        <div class="ts-track">
+          <div class="ts-fill"></div>
+          <div class="ts-ticks"></div>
+          <div class="ts-thumb" aria-label="Hand crank: up for ITRF, down for RSO">
+            <svg class="crank-wheel" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 3"/>
+              <path d="M24 24 L24 7" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="24" cy="7" r="4.5" fill="currentColor"/>
+              <circle cx="24" cy="24" r="5" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <button id="crank-down" class="crank-end rso" title="Crank down to Everest 1830 (RSO 1969)">
+        <b>(B) Everest 1830 (RSO 1969) local ellipsoid</b><span class="arrow">↻</span>
+      </button>
+      <div class="crank-pct" id="crank-pct" aria-hidden="true">0%</div>
+      <span id="build-tag">build 202612210247</span>
+    </aside>
+
+    <!-- Base of the tank: ECEF tables and horizontal tectonic plate slider -->
+    <footer class="base">
+      <section class="ecef epoch-a">
+        <h3>ECEF Coordinates <svg class="pin" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6l-1 5 3 3H9.6L8.6 15h-1.2l-1-6H3l3-3z" fill="currentColor"/></svg> pinned at Epoch 1995.84 <small>ITRF1993</small></h3>
+        <table id="tbl-a"><thead><tr><th>Station</th><th>X (m)</th><th>Y (m)</th><th>Z (m)</th></tr></thead><tbody></tbody></table>
+      </section>
+
+      <section class="plate-control">
+        <div class="plate-head">
+          <button id="epoch-west" class="end west"><b>West</b><small>older epoch</small></button>
+          <div class="plate-title">
+            <div>Tectonic Plate Slider <small>(1 degree of freedom)</small></div>
+            <div class="epoch-readout"><span>Epoch</span> <output id="epoch-value">1995.8400</output> <small id="epoch-date"></small></div>
+          </div>
+          <button id="epoch-east" class="end east"><b>East</b><small>later epoch</small></button>
+        </div>
+        <div id="epoch-slider" class="ts ts-horizontal">
+          <div class="ts-track">
+            <div class="ts-fill"></div>
+            <div class="ts-ticks"></div>
+            <div class="ts-thumb" aria-label="Tectonic plate epoch, west 1995.84 to east 2025.1521"><span class="grip"></span></div>
+          </div>
+        </div>
+        <div class="plate-foot">
+          <span class="tag a">1995.84</span>
+          <button id="btn-play" class="chip play" aria-pressed="false">▶ <span>Play motion</span></button>
+          <span class="tag b">2025.1521</span>
+        </div>
+        <div class="disp" aria-live="polite">
+          P7 displacement since 1995.84:
+          <span>E <b id="disp-e"></b></span><span>N <b id="disp-n"></b></span><span>horiz. <b id="disp-h"></b> m</span>
+        </div>
+      </section>
+
+      <section class="ecef epoch-b">
+        <h3>ITRF2020 Coordinates · Epoch <output id="live-epoch">1995.8400</output> <small>live with slider</small></h3>
+        <table id="tbl-b"><thead><tr><th>Station</th><th>X (m)</th><th>Y (m)</th><th>Z (m)</th></tr></thead><tbody></tbody></table>
+      </section>
+    </footer>
+  </div>
+  <noscript>This display needs JavaScript and WebGL.</noscript>
+  <script src="app.js?v=202612210247"></script>
+</body>
+</html>

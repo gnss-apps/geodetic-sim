@@ -1,0 +1,17 @@
+{
+  "name": "Plate Tectonics · Geodetic Simulation",
+  "short_name": "Geodetic Sim",
+  "description": "Touch model of Singapore on the Sunda plate in a virtual acrylic tank (ITRF ↔ RSO, epoch 1995.84 → 2025.1521).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#c3cad3",
+  "theme_color": "#0f2a4a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
