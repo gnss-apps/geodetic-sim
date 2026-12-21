@@ -1,5 +1,5 @@
 // Offline cache for the fishtank display. Bump VERSION when files change.
-const VERSION = 'sg-geodetic-202612210247';
+const VERSION = 'sg-geodetic-202612210621';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 

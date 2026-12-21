@@ -4,6 +4,7 @@
   --itrf: #2f8fff;
   --rso: #8b5cf6;
   --orange: #ea6a12;
+  --brown: #8b4513;
   --gold: #f2b705;
   --ink: #10213f;
   --panel: rgba(255, 255, 255, 0.86);
@@ -164,7 +165,7 @@ table.mini thead th { color: #567; font-weight: 600; border-top: none; }
 /* horizontal: tectonic plate */
 .ts-horizontal { height: 64px; margin: 0 50px; }
 .ts-horizontal .ts-track { left: 0; right: 0; top: 50%; height: 10px; translate: 0 -50%; }
-.ts-horizontal .ts-fill { left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--blue), var(--orange)); }
+.ts-horizontal .ts-fill { left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--orange), var(--blue)); }
 .ts-horizontal .ts-ticks {
   position: absolute; left: 0; right: 0; top: -14px; height: 8px;
   background: repeating-linear-gradient(90deg, rgba(15,42,92,.45) 0 2px, transparent 2px calc(10% - 0.2px));
@@ -226,14 +227,14 @@ table.mini thead th { color: #567; font-weight: 600; border-top: none; }
   border-top: 2px solid #fff; box-shadow: 0 -6px 18px rgba(0,0,0,.15);
 }
 .ecef { background: #fff; border-radius: 10px; border: 1px solid var(--panel-line); overflow: hidden; font-size: clamp(10px, 0.9vw, 13px); transition: box-shadow .2s, outline-color .2s; outline: 3px solid transparent; }
-.ecef h3 { margin: 0; padding: 6px 10px; font-size: 1.02em; color: #fff; background: var(--blue); }
-.ecef.epoch-b h3 { background: var(--gold); color: #2b2000; }
+.ecef h3 { margin: 0; padding: 6px 10px; font-size: 1.02em; color: #fff; background: var(--brown); }
+.ecef.epoch-b h3 { background: var(--blue); color: #fff; }
 .ecef th, .ecef td { padding: 3px 8px; text-align: right; }
 .ecef thead th { background: #eef3fb; color: #345; }
 .ecef tbody th { text-align: left; color: var(--navy); }
 .ecef tbody tr:nth-child(even) { background: #f6f8fb; }
 
-.ecef.epoch-b { outline-color: var(--gold); }
+.ecef.epoch-b { outline-color: var(--blue); }
 .ecef.epoch-b td, #live-epoch { font-variant-numeric: tabular-nums; }
 
 .plate-control { display: flex; flex-direction: column; gap: 4px; justify-content: center; }
@@ -245,14 +246,14 @@ table.mini thead th { color: #567; font-weight: 600; border-top: none; }
 .epoch-readout small { display: block; font-size: .5em; font-weight: 500; color: #456; }
 .end { min-height: var(--tap); min-width: 84px; border-radius: 10px; border: 2px solid; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 10px; }
 .end small { font-size: 11px; color: #456; }
-.end.west { border-color: var(--blue); color: var(--blue); }
+.end.west { border-color: var(--orange); color: var(--orange); }
 .end.west b::before { content: "← "; }
-.end.east { border-color: var(--orange); color: var(--orange); }
+.end.east { border-color: var(--blue); color: var(--blue); }
 .end.east b::after { content: " →"; }
 .plate-foot { display: flex; justify-content: space-between; align-items: center; }
 .tag { font-weight: 700; font-size: 12px; padding: 3px 10px; border-radius: 6px; color: #fff; }
-.tag.a { background: var(--blue); }
-.tag.b { background: var(--orange); }
+.tag.a { background: var(--orange); }
+.tag.b { background: var(--blue); }
 .chip.play.on { background: var(--navy); color: #fff; }
 .disp { font-size: 11.5px; text-align: center; color: #234; font-variant-numeric: tabular-nums; }
 .disp span { margin-left: 8px; white-space: nowrap; }
