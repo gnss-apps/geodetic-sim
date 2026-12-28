@@ -82,6 +82,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: clamp(14px, 1.6vw, 24px); color: var(--navy); font-style: normal;
   background: rgba(255, 255, 255, 0.85); border: 2px solid var(--rso); text-shadow: none; padding: 4px 14px;
 }
+.lbl-datum .nts { display: block; margin-top: 2px; text-align: center; font-size: 0.42em; font-weight: 600; font-style: normal; letter-spacing: 0.04em; opacity: 0.9; }
+.lbl-datum.rso .nts { font-size: 0.55em; color: #4a5568; }
 .lbl-plate { background: rgba(255, 255, 255, 0.75); border-color: #3f9a2a; font-weight: 700; color: #1d4d12; }
 .lbl-plate small { font-weight: 500; }
 .lbl-my { translate: -50% -50%; background: rgba(240,242,245,.85); border-color: #9aa1a9; color: #59606a; font-weight: 600; font-size: clamp(9px, .8vw, 12px); }
