@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=202612281806">
+  <link rel="stylesheet" href="styles.css?v=202612281826">
 </head>
 <body>
   <div class="app">
@@ -29,7 +29,7 @@
       </div>
 
       <section class="panel local info">
-        <h2>Monument-based Local Coordinate <small>(anchored at Pillar 7)</small></h2>
+        <h2>Monument-based Local Coordinate <small class="anchor-line"><svg class="pin" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6l-1 5 3 3H9.6L8.6 15h-1.2l-1-6H3l3-3z" fill="currentColor"/></svg> anchored at Pillar 7</small></h2>
         <ul>
           <li>Pillar 7 (P7) is the local anchor</li>
           <li>Local grid pinned to the island at P7: Easting →, Northing ↑</li>
@@ -79,7 +79,7 @@
         <b>(B) Everest 1830 (RSO 1969) local ellipsoid</b><span class="arrow">↻</span>
       </button>
       <div class="crank-pct" id="crank-pct" aria-hidden="true">0%</div>
-      <span id="build-tag">build 202612281806</span>
+      <span id="build-tag">build 202612281826</span>
     </aside>
 
     <!-- Base of the tank: ECEF tables and horizontal tectonic plate slider -->
@@ -93,7 +93,7 @@
         <div class="plate-head">
           <button id="epoch-west" class="end west"><b>West</b><small>older epoch</small></button>
           <div class="plate-title">
-            <div>Tectonic Plate Slider <small>(1 degree of freedom)</small></div>
+            <div>Tectonic Plate Slider</div>
             <div class="epoch-readout"><span>Epoch</span> <output id="epoch-value">1995.8400</output> <small id="epoch-date"></small></div>
           </div>
           <button id="epoch-east" class="end east"><b>East</b><small>later epoch</small></button>
@@ -123,6 +123,6 @@
     </footer>
   </div>
   <noscript>This display needs JavaScript and WebGL.</noscript>
-  <script src="app.js?v=202612281806"></script>
+  <script src="app.js?v=202612281826"></script>
 </body>
 </html>
